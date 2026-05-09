@@ -1,0 +1,25 @@
+# emptyDir volume shared between two containers in the same pod
+# writer writes a file every 5s; reader reads it
+apiVersion: v1
+kind: Pod
+metadata:
+  name: emptydir-demo
+spec:
+  containers:
+  - name: writer
+    image: busybox:latest
+    command: ["sh", "-c", "while true; do echo $(date) > /shared/timestamp.txt; sleep 5; done"]
+    volumeMounts:
+    - name: shared
+      mountPath: /shared
+
+  - name: reader
+    image: busybox:latest
+    command: ["sh", "-c", "while true; do echo 'reader sees:' && cat /shared/timestamp.txt; sleep 5; done"]
+    volumeMounts:
+    - name: shared
+      mountPath: /shared
+
+  volumes:
+  - name: shared
+    emptyDir: {}

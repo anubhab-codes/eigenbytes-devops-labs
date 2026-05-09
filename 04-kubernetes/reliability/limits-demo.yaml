@@ -1,0 +1,21 @@
+# Pod that intentionally exceeds its memory limit
+# Kubernetes will OOMKill it — demonstrates resource limits enforcement
+# Watch with: kubectl get pod limits-demo -w
+apiVersion: v1
+kind: Pod
+metadata:
+  name: limits-demo
+spec:
+  containers:
+  - name: memory-hog
+    image: polinux/stress
+    resources:
+      requests:
+        memory: "50Mi"
+        cpu: "100m"
+      limits:
+        memory: "100Mi"    # limit: 100Mi
+        cpu: "200m"
+    command: ["stress"]
+    args: ["--vm", "1", "--vm-bytes", "150M", "--vm-hang", "1"]
+    # Allocates 150Mi > 100Mi limit → OOMKilled

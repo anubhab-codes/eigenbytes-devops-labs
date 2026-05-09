@@ -1,0 +1,17 @@
+# Apply this AFTER deleting pvc-writer to prove data persisted
+# kubectl delete pod pvc-writer
+# kubectl apply -f pvc-reader.yaml
+# kubectl logs pvc-reader
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pvc-reader
+spec:
+  containers:
+  - name: reader
+    image: busybox:latest
+    command: ["sh", "-c", "echo 'reading persistent data:' && cat /data/evidence.txt"]
+  volumes:
+  - name: storage
+    persistentVolumeClaim:
+      claimName: data-pvc

@@ -1,0 +1,16 @@
+replicaCount: 3
+
+image:
+  tag: "1.25-alpine"
+
+ingress:
+  enabled: true
+  host: my-app.prod.example.com
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "500m"

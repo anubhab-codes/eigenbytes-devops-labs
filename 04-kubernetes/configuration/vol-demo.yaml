@@ -1,0 +1,28 @@
+# Demonstrates live config update via mounted ConfigMap volume
+# After applying, edit the ConfigMap and the file inside the pod updates
+# without restarting the pod (takes ~60s for kubelet to sync)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: live-config
+data:
+  app.properties: |
+    mode=normal
+    max_connections=10
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vol-demo
+spec:
+  containers:
+  - name: app
+    image: busybox:latest
+    command: ["sh", "-c", "while true; do cat /config/app.properties; sleep 15; done"]
+    volumeMounts:
+    - name: config
+      mountPath: /config
+  volumes:
+  - name: config
+    configMap:
+      name: live-config

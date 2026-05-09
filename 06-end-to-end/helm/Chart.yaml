@@ -1,0 +1,6 @@
+apiVersion: v2
+name: lab-app
+description: EigenBytes DevOps Labs — end-to-end integration lab chart
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
